@@ -1,0 +1,25 @@
+# ROS 2 build outputs
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Generated experiment results
+trajectory_results/
+polynomial_results/
+smooth_abc_results/
+
+# Runtime logs
+mission_history.jsonl
+*.log
+
+# Editor and temporary files
+.vscode/
+.idea/
+*.bak
+*~
