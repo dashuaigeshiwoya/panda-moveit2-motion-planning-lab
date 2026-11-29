@@ -500,6 +500,94 @@ The intended behavior is continuous joint motion through intermediate waypoints,
 
 A rigorous comparison with the original workflow requires recording both trajectories under comparable conditions and evaluating duration, peak velocity, peak acceleration, and transition behavior.
 
+### 9.4 Baseline vs. Quintic Blending Comparison
+
+This experiment evaluates the motion continuity of the
+Franka Panda robotic arm using two trajectory execution
+methods.
+
+Both methods perform the same object transportation task:
+
+**A (Pickup) → B (Lift) → C_UP (Transfer) → C (Placement)**
+
+#### Method 1: Baseline Trajectory
+
+The baseline experiment uses three independently
+planned and executed Cartesian trajectories:
+
+- A → B
+- B → C_UP
+- C_UP → C
+
+Each trajectory is executed separately through MoveIt 2.
+
+The robot completes one motion segment before starting
+the next, introducing stop-and-start behavior at the
+intermediate waypoints.
+
+#### Method 2: Quintic Trajectory Blending
+
+The proposed approach generates a continuous joint
+trajectory using quintic polynomial interpolation.
+
+The algorithm:
+
+- Collects joint-space waypoints from MoveIt 2 planning.
+- Calculates intermediate waypoint velocities and accelerations.
+- Applies quintic interpolation between adjacent waypoints.
+- Maintains position, velocity, and acceleration continuity.
+- Allows nonzero velocity at intermediate waypoints.
+- Applies trajectory timing and motion constraint checks.
+- Executes the resulting trajectory using MoveIt 2.
+
+The goal is to improve motion continuity and reduce
+unnecessary stopping between consecutive movements.
+
+#### Velocity Comparison
+
+The following graph compares the maximum absolute
+joint velocity across the seven Panda joints.
+
+![Baseline vs Quintic Velocity Comparison](docs/images/comparison_velocity.png)
+
+#### Acceleration Comparison
+
+The following graph compares the maximum absolute
+joint acceleration across the seven Panda joints.
+
+![Baseline vs Quintic Acceleration Comparison](docs/images/comparison_acceleration.png)
+
+#### Experimental Discussion
+
+The baseline approach executes the motion in separate
+segments, while the quintic approach constructs a
+continuous trajectory through intermediate waypoints.
+
+The comparison focuses on:
+
+- Velocity behavior near B and C_UP.
+- Acceleration behavior near trajectory transitions.
+- Peak joint velocity and acceleration.
+- Overall commanded trajectory duration.
+- Motion continuity between consecutive segments.
+
+The two methods use different trajectory timing
+strategies, so differences in execution duration and
+peak values cannot be attributed solely to blending.
+
+The graphs represent commanded trajectories rather
+than independently measured physical robot motion.
+
+Furthermore, the maximum absolute joint velocity and
+acceleration plots provide an overall motion summary.
+Individual joint curves are needed to evaluate
+continuity for each joint in detail.
+
+This experiment demonstrates how custom polynomial
+trajectory generation can be integrated with the
+MoveIt 2 execution interface in a Panda Fake Hardware
+environment.
+
 ## 10. Project Development Progress
 
 | Stage | Development |
