@@ -3,7 +3,7 @@
 **ROS 2 Humble | MoveIt 2 | Franka Panda | OMPL / RRTConnect | Quintic Polynomial Trajectory Blending | Python | Flask | RViz2**
 
 ## 1. Project Overview
-
+Video demonstration:https://youtu.be/5kCDcrhtp_o?si=8TTqRezBSaZg-5FP
 This project is a robotic manipulation and motion-planning development platform built around the **Franka Emika Panda 7-DOF robotic arm**, ROS 2 Humble, and MoveIt 2.
 
 It combines a simulated industrial workcell, autonomous pick-and-place task execution, collision-aware motion planning, interactive workspace constraints, trajectory analysis, and custom polynomial trajectory generation.
